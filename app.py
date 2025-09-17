@@ -4,6 +4,14 @@ from inventory_management import compute_sales_rate, flag_reorders, compute_orde
 
 app = Flask(__name__)
 
+def read_csv_or_excel(file):
+            filename = file.filename.lower()
+            if filename.endswith(".xlsx") or filename.endswith(".xls"):
+                return pd.read_excel(file)
+            elif filename.endswith(".csv"):
+                return pd.read_csv(file)
+            else:
+                raise ValueError("Unsupported file type. Use CSV or Excel.")
 
 HTML_FORM = """
 <!doctype html>
@@ -29,8 +37,8 @@ def upload_files():
         if not stock_file or not sales_file:
             return render_template_string(HTML_FORM, tables="<p>Please upload both files</p>")
 
-        stock_df = pd.read_csv(stock_file)
-        sales_df = pd.read_csv(sales_file)
+        stock_df = read_csv_or_excel(stock_file)
+        sales_df = read_csv_or_excel(sales_file)
 
         rates_df = compute_sales_rate(sales_df)
         flagged_products = flag_reorders(stock_df, rates_df)
@@ -46,4 +54,4 @@ def upload_files():
     return render_template_string(HTML_FORM, tables=None)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
