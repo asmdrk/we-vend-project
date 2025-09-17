@@ -13,4 +13,4 @@ python app.py
 ````
 
 
-You can test the code using the sample data in sales.csv and stock.csv. The application will need to directly interact with the API to get realtime data and create orders.
+You can test the code using the sample data in sales.csv and stock.csv. The application will need to directly interact with the API to get realtime data and create orders, but for now this will suffice.
