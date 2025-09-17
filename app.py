@@ -16,10 +16,10 @@ def read_csv_or_excel(file):
 HTML_FORM = """
 <!doctype html>
 <title>Inventory Reorder Calculator</title>
-<h1>Upload stock.csv and sales.csv</h1>
+<h1>Upload Stock and Sales data (excel or csv format) </h1>
 <form action="/" method=post enctype=multipart/form-data>
-  <p>Stock CSV: <input type=file name=stock_file>
-  <p>Sales CSV: <input type=file name=sales_file>
+  <p>Stock Data: <input type=file name=stock_file>
+  <p>Sales Data: <input type=file name=sales_file>
   <p><input type=submit value=Upload>
 </form>
 {% if tables %}
